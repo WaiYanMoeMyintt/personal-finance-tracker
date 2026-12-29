@@ -1,26 +1,199 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-plus-jakarta), var(--font-noto-myanmar), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-plus-jakarta), var(--font-noto-myanmar), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  /* Fintech Light Lavender Palette */
+  --background: #f5f4fb;
+  --foreground: #1b1a33;
+  --card: #ffffff;
+  --card-foreground: #1b1a33;
+  --popover: #ffffff;
+  --popover-foreground: #1b1a33;
+  --primary: #5e5ce6;
+  --primary-foreground: #ffffff;
+  --secondary: #eeecfc;
+  --secondary-foreground: #4643b8;
+  --muted: #f0eff8;
+  --muted-foreground: #74738f;
+  --accent: #eceafe;
+  --accent-foreground: #4a47c2;
+  --destructive: #e05a5a;
+  --border: #e9e7f5;
+  --input: #e5e3f3;
+  --ring: #7c74f5;
+
+  /* Semantic Finance Tokens */
+  --income: #18a572;
+  --expense: #df5b57;
+
+  /* Chart Palette matching Reference Donut */
+  --chart-1: #6c5ce7;
+  --chart-2: #5b7cfa;
+  --chart-3: #24c3c8;
+  --chart-4: #a594ff;
+  --chart-5: #3b82f6;
+
+  --radius: 0.75rem;
+
+  /* Desktop Sidebar Tokens */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1b1a33;
+  --sidebar-primary: #5e5ce6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f0eeff;
+  --sidebar-accent-foreground: #534ee0;
+  --sidebar-border: #eceaf7;
+  --sidebar-ring: #7c74f5;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans scroll-smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary;
+    background-image:
+      radial-gradient(ellipse 80% 45% at 50% -10%, rgba(138, 126, 250, 0.14), transparent 70%),
+      radial-gradient(ellipse 45% 35% at 95% 15%, rgba(105, 162, 255, 0.1), transparent 70%);
+    background-attachment: fixed;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Fintech Surface & Gradient Utilities */
+.fintech-card-shadow {
+  box-shadow:
+    0 1px 2px rgba(45, 38, 110, 0.03),
+    0 10px 30px -12px rgba(94, 92, 230, 0.11);
+}
+
+.fintech-card-hover {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+
+.fintech-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 2px 6px rgba(45, 38, 110, 0.04),
+    0 16px 36px -14px rgba(94, 92, 230, 0.18);
+}
+
+.balance-hero-gradient {
+  background: linear-gradient(
+    125deg,
+    #9f8ef9 0%,
+    #7886f8 46%,
+    #77a4fb 76%,
+    #a593fc 100%
+  );
+  box-shadow:
+    0 18px 38px -14px rgba(100, 92, 235, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.42);
+}
+
+.primary-pill-gradient {
+  background: linear-gradient(135deg, #6d5ef7 0%, #5560ec 100%);
+  box-shadow: 0 8px 20px -6px rgba(94, 92, 230, 0.45);
+}
+
+.fab-glow {
+  background: linear-gradient(135deg, #7464f9 0%, #535be9 100%);
+  box-shadow:
+    0 10px 24px -4px rgba(94, 92, 230, 0.5),
+    0 0 0 4px rgba(255, 255, 255, 0.92);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle Entrance Animations */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.delay-75 {
+  animation-delay: 75ms;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}
+
+.delay-225 {
+  animation-delay: 225ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+  .fintech-card-hover:hover {
+    transform: none;
+  }
 }
